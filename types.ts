@@ -12,7 +12,7 @@ export const Collections = {
 	Otps: "_otps",
 	Superusers: "_superusers",
 	Films: "films",
-	Stats: "stats",
+	Metrics: "metrics",
 	Users: "users",
 } as const
 export type Collections = typeof Collections[keyof typeof Collections]
@@ -100,7 +100,7 @@ export type FilmsRecord = {
 	category?: string
 	created: IsoAutoDateString
 	description?: string
-	fav?: boolean
+	featured?: boolean
 	id: string
 	lut?: FileNameString
 	name?: string
@@ -108,14 +108,14 @@ export type FilmsRecord = {
 	updated: IsoAutoDateString
 }
 
-export type StatsRecord = {
+export type MetricsRecord<Tapp = unknown, Tdevice = unknown> = {
+	app?: null | Tapp
 	created: IsoAutoDateString
-	downloaded?: number
-	favs?: number
+	device?: null | Tdevice
+	device_id: string
 	film?: RecordIdString
 	id: string
 	updated: IsoAutoDateString
-	used?: number
 }
 
 export type UsersRecord = {
@@ -138,7 +138,7 @@ export type MfasResponse<Texpand = unknown> = Required<MfasRecord> & BaseSystemF
 export type OtpsResponse<Texpand = unknown> = Required<OtpsRecord> & BaseSystemFields<Texpand>
 export type SuperusersResponse<Texpand = unknown> = Required<SuperusersRecord> & AuthSystemFields<Texpand>
 export type FilmsResponse<Texpand = unknown> = Required<FilmsRecord> & BaseSystemFields<Texpand>
-export type StatsResponse<Texpand = unknown> = Required<StatsRecord> & BaseSystemFields<Texpand>
+export type MetricsResponse<Tapp = unknown, Tdevice = unknown, Texpand = unknown> = Required<MetricsRecord<Tapp, Tdevice>> & BaseSystemFields<Texpand>
 export type UsersResponse<Texpand = unknown> = Required<UsersRecord> & AuthSystemFields<Texpand>
 
 // Types containing all Records and Responses, useful for creating typing helper functions
@@ -150,7 +150,7 @@ export type CollectionRecords = {
 	_otps: OtpsRecord
 	_superusers: SuperusersRecord
 	films: FilmsRecord
-	stats: StatsRecord
+	metrics: MetricsRecord
 	users: UsersRecord
 }
 
@@ -161,7 +161,7 @@ export type CollectionResponses = {
 	_otps: OtpsResponse
 	_superusers: SuperusersResponse
 	films: FilmsResponse
-	stats: StatsResponse
+	metrics: MetricsResponse
 	users: UsersResponse
 }
 
